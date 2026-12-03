@@ -2,2088 +2,281 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Arinex Chat — realtime messaging sederhana dan aman.">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Secret Message">
-
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" href="img/icon-192.png">
-  <link rel="apple-touch-icon" href="img/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=5.0">
-  <link rel="stylesheet" href="css/extra.css?v=5.0">
-
-  <!-- TEMA (diterapkan sebelum render agar tidak berkedip) -->
-  <script>
-    (function () {
-      try {
-        document.documentElement.setAttribute(
-          "data-theme",
-          localStorage.getItem("arinex_theme") === "dark"
-            ? "dark"
-            : "light"
-        );
-      } catch (e) {
-        document.documentElement.setAttribute(
-          "data-theme",
-          "light"
-        );
-      }
-    })();
-  </script>
-
-  <title>SECRET MESSAGE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Portal informasi Desa Tamansari, Kecamatan Cibugel, Kabupaten Sumedang. Profil desa, pemerintahan, potensi wilayah, kegiatan warga, dan layanan publik.">
+  <title>Desa Tamansari — Kecamatan Cibugel, Sumedang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-  <!-- FASE 1: LOADING -->
-  <div id="bootLoading" class="boot-overlay" style="background: var(--bg-main); display: flex;">
-    <div style="text-align:center;">
-      <div class="boot-spinner"></div>
-      <p style="color: var(--text-main); font-weight: 500; margin-top: 15px;">
-        Memuat form...
-      </p>
+  <div class="topline">
+    <div class="container topline-inner">
+      <span><span class="live-dot"></span> Portal Informasi Desa</span>
+      <span class="topline-right">Kecamatan Cibugel · Kabupaten Sumedang · Jawa Barat</span>
     </div>
   </div>
 
-  <!-- FASE 2: TERMINAL BOOT -->
-  <div id="termuxPopupOverlay" class="boot-overlay" style="display: none; background: rgba(0,0,0,.80);">
-    <div class="termux-window" role="dialog" aria-label="System boot terminal">
-
-      <div class="termux-header">
-        <img src="img/termux.png" alt="Terminal">
-        <span>Termux — Sync Runtime</span>
-      </div>
-
-      <div class="termux-body" id="termuxContent">
-
-        <div class="termux-input-line" id="termuxInputLine" style="display:none;">
-          <span class="termux-prompt">$</span>
-          <span id="termuxInputText">system exist</span>
-          <span class="termux-cursor"></span>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- FASE 3: SUCCESS TOAST -->
-  <div id="bootToast" class="boot-toast">
-    ✅ Success
-  </div>
-
-  <!-- APLIKASI UTAMA -->
-  <div id="app" style="display:none;">
-
-    <!-- AUTH -->
-    <section id="authView" class="screen auth-screen">
-      <div class="auth-container">
-
-        <div class="auth-brand">
-
-          <img src="img/chat_icon.png" alt="Arinex Chat">
-
-          <div>
-            <strong>Pigeon</strong>
-            <span>Secreet Message</span>
-          </div>
-
-        </div>
-
-        <div class="auth-card">
-
-          <div id="authNotice" class="notice hidden"></div>
-
-          <!-- LOGIN -->
-          <div id="loginPanel" class="auth-panel">
-
-            <h1>Welcome</h1>
-
-            <p class="sub">
-              Log in with your email and password
-            </p>
-
-            <form id="loginForm" novalidate>
-
-              <input
-                id="loginEmail"
-                type="email"
-                placeholder="Email"
-                autocomplete="username"
-                maxlength="254"
-                required
-              >
-
-              <div class="password-wrap">
-
-                <input
-                  id="loginPassword"
-                  type="password"
-                  placeholder="Password"
-                  autocomplete="current-password"
-                  maxlength="72"
-                  required
-                >
-
-                <button
-                  type="button"
-                  class="eye"
-                  data-target="loginPassword"
-                  aria-label="Show password"
-                >
-                  ◉
-                </button>
-
-              </div>
-
-              <button
-                class="primary full"
-                type="submit"
-              >
-                Login
-              </button>
-
-            </form>
-
-            <div class="auth-links">
-
-              <button
-                id="showReset"
-                class="text-btn"
-                type="button"
-              >
-                Forgot Password?
-              </button>
-
-              <button
-                id="showRegister"
-                class="text-btn strong"
-                type="button"
-              >
-                Create an account
-              </button>
-
-            </div>
-
-          </div>
-
-          <!-- REGISTER -->
-          <div id="registerPanel" class="auth-panel hidden">
-
-            <h1>Create an account</h1>
-
-            <p class="sub">
-              Account Registration
-            </p>
-
-            <form id="registerForm" novalidate>
-
-              <input
-                id="registerName"
-                type="text"
-                placeholder="Nama pengguna"
-                maxlength="40"
-                autocomplete="name"
-                required
-              >
-
-              <input
-                id="registerEmail"
-                type="email"
-                placeholder="Email"
-                maxlength="254"
-                autocomplete="email"
-                required
-              >
-
-              <div class="password-wrap">
-
-                <input
-                  id="registerPassword"
-                  type="password"
-                  placeholder="Password"
-                  maxlength="72"
-                  autocomplete="new-password"
-                  required
-                >
-
-                <button
-                  type="button"
-                  class="eye"
-                  data-target="registerPassword"
-                  aria-label="Tampilkan password"
-                >
-                  ◉
-                </button>
-
-              </div>
-
-              <div class="hint">
-                At least 8 characters (uppercase, lowercase, numbers, symbols)
-              </div>
-
-              <input
-                id="registerPassword2"
-                type="password"
-                placeholder="Confirm password"
-                maxlength="72"
-                autocomplete="new-password"
-                required
-              >
-
-              <button
-                class="primary full"
-                type="submit"
-              >
-                Sig Up
-              </button>
-
-            </form>
-
-            <p class="center" style="margin-top:15px;">
-
-              Do you already have an account?
-
-              <button
-                id="showLogin"
-                class="text-btn strong"
-                type="button"
-              >
-                Log In
-              </button>
-
-            </p>
-
-          </div>
-
-          <!-- RESET -->
-          <div id="resetPanel" class="auth-panel hidden">
-
-            <h1>Reset password</h1>
-
-            <p class="sub">
-              A reset link will be sent to your email; please check your inbox or spam folder.
-            </p>
-
-            <form id="resetForm" novalidate>
-
-              <input
-                id="resetEmail"
-                type="email"
-                placeholder="Email"
-                maxlength="254"
-                autocomplete="email"
-                required
-              >
-
-              <button
-                class="primary full"
-                type="submit"
-              >
-                Send link
-              </button>
-
-            </form>
-
-            <button
-              id="backToLogin"
-              class="text-btn"
-              style="margin-top:20px;"
-              type="button"
-            >
-              ← Log in again
-            </button>
-
-          </div>
-
-        </div>
-
-        <div class="auth-foot">
-          app by @arinex 2026
-        </div>
-
-      </div>
-    </section>
-
-    <!-- VERIFIKASI EMAIL -->
-    <section id="verifyView" class="screen hidden verify-screen">
-
-      <div class="verify-card">
-
-        <div class="verify-icon">
-          ✉
-        </div>
-
-        <span class="kicker">
-          Email verification
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Beranda Desa Tamansari">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img"><path d="M5 36h38M8 33 24 8l16 25M14 33l10-15 10 15M18 33v-8h12v8M22 33v-5h4v5"/><path d="M6 40c6-3 12-3 18 0 6-3 12-3 18 0"/></svg>
         </span>
-
-        <h1>
-          Chek Your Email
-        </h1>
-
-        <p id="verifyAddress" class="email-pill">
-          —
-        </p>
-
-        <p class="sub">
-          A verification link has been sent. Please check your Email Inbox or Spam folder.
-        </p>
-
-        <div id="verifyNotice" class="notice hidden"></div>
-
-        <div class="stack">
-
-          <button
-            id="checkVerification"
-            class="primary full"
-            type="button"
-          >
-            I have verified it
-          </button>
-
-          <button
-            id="resendVerification"
-            class="secondary full"
-            type="button"
-          >
-            Resend
-          </button>
-
-          <button
-            id="verifyLogout"
-            class="text-btn"
-            type="button"
-          >
-            Close
-          </button>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CHAT -->
-    <section id="chatView" class="chat-shell hidden">
-
-      <!-- SIDEBAR -->
-      <aside id="sidebar" class="sidebar">
-
-        <header class="wa-header">
-
-          <div class="me-profile">
-
-            <img
-              id="myAvatar"
-              src="img/logo_user.png"
-              alt="Profile"
-            >
-
-            <div class="my-meta">
-
-              <strong id="myName">
-                Loading...
-              </strong>
-
-              <span
-                id="myEmail"
-                class="hidden"
-              ></span>
-
-            </div>
-
-          </div>
-
-          <div class="header-actions">
-
-            <button
-              id="newChatButton"
-              class="action-icon bubble-btn"
-              type="button"
-              title="Chat baru"
-            >
-              <img
-                src="img/logo_tambah.png"
-                alt="Chat Baru"
-              >
-            </button>
-
-            <button
-              id="accountButton"
-              class="action-icon bubble-btn"
-              type="button"
-              title="Menu"
-            >
-              <img
-                id="accountAvatar"
-                src="img/logo_menu.png"
-                alt="Menu"
-              >
-            </button>
-
-          </div>
-
-        </header>
-
-        <div class="search-bar">
-
-          <div class="search-input-wrapper">
-
-            <span class="search-icon">
-              ⌕
-            </span>
-
-            <input
-              id="contactSearch"
-              type="search"
-              placeholder="Cari atau mulai chat baru"
-              autocomplete="off"
-              maxlength="254"
-            >
-
-          </div>
-
-        </div>
-
-        <div
-          id="contactList"
-          class="contact-list"
-        ></div>
-
-        <div
-          id="emptyContacts"
-          class="empty-state"
-        >
-
-          <div class="empty-symbol">
-            💬
-          </div>
-
-          <strong>
-            No messages yet
-          </strong>
-
-          <span>
-            Click the (+) icon above to get started
-          </span>
-
-        </div>
-
-        <button
-          id="addContactButton"
-          class="hidden"
-          type="button"
-        ></button>
-
-        <button
-          id="emptyAddButton"
-          class="hidden"
-          type="button"
-        ></button>
-
-      </aside>
-
-      <!-- CONVERSATION -->
-      <main class="conversation">
-
-        <div
-          id="welcomeConversation"
-          class="welcome-pane"
-        >
-
-          <img
-            src="img/chat_logo.png"
-            alt=""
-            class="welcome-logo"
-          >
-
-          <h2>
-            The Secret Message
-          </h2>
-
-          <p>
-            Kirim dan terima pesan.<br>
-            Pilih kontak di sebelah kiri untuk mulai.
-          </p>
-
-        </div>
-
-        <div
-          id="activeConversation"
-          class="active-conversation hidden"
-        >
-
-          <header class="wa-header">
-
-            <button
-              id="backToContacts"
-              class="mobile-back action-icon"
-              type="button"
-              aria-label="Kembali"
-            >
-              ‹
-            </button>
-
-            <div class="peer-profile">
-
-              <img
-                id="peerAvatar"
-                src="img/puki.png"
-                alt="Peer"
-              >
-
-              <div class="peer-meta">
-
-                <strong id="peerName">
-                  —
-                </strong>
-
-                <span id="peerStatus">
-                  Verified email
-                </span>
-
-              </div>
-
-            </div>
-
-            <div class="header-actions">
-
-              <button
-                id="chatMenuButton"
-                class="action-icon"
-                type="button"
-                title="Info chat"
-              >
-                ⋮
-              </button>
-
-            </div>
-
-          </header>
-
-          <div
-            id="messageList"
-            class="message-list"
-          ></div>
-
-          <form
-            id="messageForm"
-            class="composer"
-          >
-
-            <button
-              id="emojiButton"
-              class="action-icon"
-              type="button"
-              aria-label="Emoji"
-            >
-              🙂
-            </button>
-
-            <input
-              id="messageInput"
-              maxlength="4000"
-              autocomplete="off"
-              placeholder="Ketik pesan"
-            >
-
-            <button
-              id="sendButton"
-              class="send-btn bubble-btn"
-              type="submit"
-              title="Kirim"
-            >
-              <img
-                src="img/send.png"
-                alt="Kirim"
-              >
-            </button>
-
-          </form>
-
-        </div>
-
-      </main>
-
-      <!-- MENU AKUN -->
-      <div
-        id="accountMenu"
-        class="popover hidden"
-        aria-hidden="true"
-      >
-
-        <div class="popover-user">
-
-          <img
-            id="menuAvatar"
-            src="img/logo_user.png"
-            alt=""
-          >
-
-          <div>
-
-            <strong id="menuName">
-              User
-            </strong>
-
-            <span id="menuEmail">
-              —
-            </span>
-
-          </div>
-
-        </div>
-
-        <button
-          id="menuTheme"
-          type="button"
-        >
-          ☼
-          <span>Ganti Tema</span>
-        </button>
-
-        <button
-          id="menuInfo"
-          type="button"
-          onclick="window.location.href='info.html'"
-        >
-          <img
-            src="img/apl.png"
-            style="width:16px;height:16px;object-fit:contain;margin-right:2px;"
-            alt=""
-          >
-          <span>play</span>
-        </button>
-
-        <button
-          id="menuInfo"
-          type="button"
-          onclick="window.location.href='lisensi.html'"
-        >
-          <img
-            src="img/lisensi.png"
-            style="width:16px;height:16px;object-fit:contain;margin-right:2px;"
-            alt=""
-          >
-          <span>License</span>
-        </button>
-
-        <button
-          id="menuLogout"
-          type="button"
-          class="danger"
-        >
-          ↪
-          <span>Keluar</span>
-        </button>
-
-      </div>
-
-    </section>
-
-    <!-- MODAL TAMBAH KONTAK -->
-    <div
-      id="modalBackdrop"
-      class="modal-backdrop hidden"
-    >
-
-      <section
-        class="modal-card"
-        role="dialog"
-        aria-modal="true"
-      >
-
-        <header class="modal-head">
-
-          <h2>
-            Pesan Baru
-          </h2>
-
-          <button
-            id="closeContactModal"
-            class="action-icon"
-            type="button"
-            aria-label="Tutup"
-          >
-            ×
-          </button>
-
-        </header>
-
-        <p
-          class="sub"
-          style="margin-bottom:15px;"
-        >
-          Masukkan email akun tujuan.
-        </p>
-
-        <form id="contactForm">
-
-          <input
-            id="contactEmail"
-            type="email"
-            placeholder="contoh@email.com"
-            maxlength="254"
-            autocomplete="off"
-            required
-            style="margin-bottom:15px;"
-          >
-
-          <button
-            class="primary full"
-            type="submit"
-          >
-            Cari & Mulai
-          </button>
-
-        </form>
-
-        <div
-          id="contactModalNotice"
-          class="notice hidden"
-          style="margin-top:15px;"
-        ></div>
-
-      </section>
-
+        <span class="brand-text"><strong>DESA TAMANSARI</strong><small>Kecamatan Cibugel · Sumedang</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Buka menu navigasi"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="#profil">Profil</a>
+        <a href="#pemerintahan">Pemerintahan</a>
+        <a href="#wilayah">Wilayah</a>
+        <a href="#potensi">Potensi</a>
+        <a href="#warga">Kegiatan Warga</a>
+        <a href="#layanan">Layanan</a>
+        <a class="nav-contact" href="#kontak">Kontak Desa <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-
-    <!-- TOAST -->
-    <div
-      id="toast"
-      class="toast"
-      role="status"
-      aria-live="polite"
-    ></div>
-
-  </div>
-
-
-  <!-- BOOT SCRIPT -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-
-      const $ = id =>
-        document.getElementById(id);
-
-      const loadingScreen =
-        $("bootLoading");
-
-      const termuxOverlay =
-        $("termuxPopupOverlay");
-
-      const termuxContent =
-        $("termuxContent");
-
-      const termuxInputLine =
-        $("termuxInputLine");
-
-      const termuxInputText =
-        $("termuxInputText");
-
-      const bootToast =
-        $("bootToast");
-
-      const app =
-        $("app");
-
-
-      loadingScreen.style.display =
-        "flex";
-
-      termuxOverlay.style.display =
-        "none";
-
-      app.style.display =
-        "none";
-
-
-      const terminalSteps = [
-
-        {
-          command:
-            "$ auth-service --initialize",
-
-          duration: 10,
-
-          messages: [
-            "[*] Initializing authentication service...",
-            "[*] Loading security module...",
-            "[OK] Authentication service ready."
-          ]
-        },
-
-        {
-          command:
-            "$ runtime --check device_aarch64",
-
-          duration: 5000,
-
-          messages: [
-            "[*] Detecting runtime environment...",
-            "    -> Platform: Android",
-            "    -> Architecture: ARM64",
-            "    -> Browser runtime: WebView",
-            "[OK] Runtime environment detected."
-          ]
-        },
-
-        {
-          command:
-            "cd /mnt/user-data/outputs && grep -n ^async function uploadToGithub app.js",
-
-          duration: 5000,
-
-          messages: [
-            "[*] Preparing microsoft.NET application...",
-            "[*] Loading application configuration...",
-            "[*] Loading interface resources...",
-            "[OK] Configuration loaded."
-          ]
-        },
-
-        {
-          command:
-            "$ graphics --initialize",
-
-          duration: 100,
-
-          messages: [
-            "[*] Initializing graphics subsystem...",
-            "[*] Preparing UI rendering context...",
-            "[*] Loading visual assets...",
-            "[OK] Graphics subsystem ready."
-          ]
-        },
-
-        {
-          command:
-            "$ database --connect",
-
-          duration: 100,
-
-          messages: [
-            "[*] Initializing application data layer...",
-            "[*] Preparing realtime connection...",
-            "[OK] Data layer initialized."
-          ]
-        },
-
-        {
-          command:
-            "$ secret-message --launch",
-
-          duration: 20,
-
-          messages: [
-            "[*] Starting application interface...",
-            "[*] Mounting application components...",
-            "[*] Registering event handlers...",
-            "[OK] Application interface ready."
-          ]
-        }
-
-      ];
-
-
-      const sleep = ms =>
-        new Promise(resolve =>
-          setTimeout(resolve, ms)
-        );
-
-
-      function addLine(
-        text,
-        cls = ""
-      ) {
-
-        const line =
-          document.createElement("div");
-
-        line.textContent =
-          text;
-
-        line.style.whiteSpace =
-          "pre";
-
-        if (cls) {
-          line.className =
-            cls;
-        }
-
-        termuxContent.insertBefore(
-          line,
-          termuxInputLine
-        );
-
-        termuxContent.scrollTop =
-          termuxContent.scrollHeight;
-      }
-
-
-      async function runStep(step) {
-
-        addLine("");
-
-        addLine(
-          step.command,
-          "termux-command"
-        );
-
-        const start =
-          performance.now();
-
-        let progress = 0;
-
-        while (progress < 100) {
-
-          progress =
-            Math.min(
-              100,
-              Math.floor(
-                (
-                  (
-                    performance.now() -
-                    start
-                  ) /
-                  step.duration
-                ) * 100
-              )
-            );
-
-          termuxInputText.textContent =
-            "running... " +
-            progress +
-            "%";
-
-          await sleep(50);
-        }
-
-        for (
-          const m of step.messages
-        ) {
-
-          addLine(m);
-
-          await sleep(80);
-        }
-      }
-
-
-      /* =====================================================
-         DEVICE INFORMATION
-         ===================================================== */
-
-      async function getUAData() {
-
-        const uaData =
-          navigator.userAgentData;
-
-        if (!uaData) {
-          return {};
-        }
-
-        try {
-
-          const highEntropy =
-            await uaData.getHighEntropyValues([
-              "model",
-              "platform",
-              "platformVersion",
-              "architecture",
-              "bitness",
-              "formFactors"
-            ]);
-
-          return {
-            ...uaData,
-            ...highEntropy
-          };
-
-        } catch (error) {
-
-          return {
-            ...uaData
-          };
-
-        }
-      }
-
-
-      function detectModel(ua, uaData) {
-
-        if (
-          uaData &&
-          uaData.model &&
-          uaData.model.trim()
-        ) {
-
-          return uaData.model.trim();
-        }
-
-
-        const patterns = [
-
-          /Android[^;]*;\s*(?:[a-z]{2,3}(?:-[A-Z]{2,3})?;\s*)?([^;)]+?)(?:\s+Build\/[^;)]+)?[);]/i,
-
-          /Android[^;]*;\s*([^;)]+?)\s+Build\//i,
-
-          /;\s*([^;)]+?)\s+Build\/[^;)]+/i
-
-        ];
-
-
-        for (
-          const pattern of patterns
-        ) {
-
-          const match =
-            ua.match(pattern);
-
-          if (
-            match &&
-            match[1]
-          ) {
-
-            const value =
-              match[1]
-                .trim()
-                .replace(/\s+Build.*$/i, "")
-                .trim();
-
-            if (
-              value &&
-              value.length > 1 &&
-              !/^wv$/i.test(value) &&
-              !/^Mobile$/i.test(value)
-            ) {
-
-              return value;
-            }
-          }
-        }
-
-
-        if (/iPhone/i.test(ua)) {
-          return "iPhone";
-        }
-
-        if (/iPad/i.test(ua)) {
-          return "iPad";
-        }
-
-        if (/Windows/i.test(ua)) {
-          return "Windows PC";
-        }
-
-        if (/Macintosh/i.test(ua)) {
-          return "Mac";
-        }
-
-        if (/Linux/i.test(ua)) {
-          return "Linux Device";
-        }
-
-        return "Web Device";
-      }
-
-
-      function detectBrand(model, ua) {
-
-        const source =
-          (
-            model +
-            " " +
-            ua
-          ).toUpperCase();
-
-
-        const brandMap = [
-
-          ["SAMSUNG", "SAMSUNG"],
-          ["SM-", "SAMSUNG"],
-          ["GT-", "SAMSUNG"],
-          ["SCH-", "SAMSUNG"],
-
-          ["XIAOMI", "XIAOMI"],
-          ["REDMI", "XIAOMI"],
-          [" MI ", "XIAOMI"],
-
-          ["POCO", "POCO"],
-
-          ["OPPO", "OPPO"],
-          ["VIVO", "VIVO"],
-          ["REALME", "REALME"],
-
-          ["INFINIX", "INFINIX"],
-          ["TECNO", "TECNO"],
-
-          ["HUAWEI", "HUAWEI"],
-          ["HONOR", "HONOR"],
-
-          ["PIXEL", "GOOGLE"],
-
-          ["ONEPLUS", "ONEPLUS"],
-
-          ["ASUS", "ASUS"],
-          ["ROG", "ASUS"],
-
-          ["SONY", "SONY"],
-          ["NOKIA", "NOKIA"],
-          ["MOTOROLA", "MOTOROLA"],
-          ["MOTO ", "MOTOROLA"],
-
-          ["LENOVO", "LENOVO"],
-          ["ZTE", "ZTE"],
-          ["MEIZU", "MEIZU"],
-          ["HTC", "HTC"],
-
-          ["IPHONE", "APPLE"],
-          ["IPAD", "APPLE"],
-          ["MAC", "APPLE"]
-
-        ];
-
-
-        for (
-          const [key, value]
-          of brandMap
-        ) {
-
-          if (source.includes(key)) {
-            return value;
-          }
-
-        }
-
-
-        if (/Android/i.test(ua)) {
-          return "ANDROID";
-        }
-
-        if (/iPhone|iPad|Macintosh/i.test(ua)) {
-          return "APPLE";
-        }
-
-        if (/Windows/i.test(ua)) {
-          return "MICROSOFT";
-        }
-
-        return "WEB";
-      }
-
-
-      function detectPlatform(
-        ua,
-        uaData
-      ) {
-
-        if (
-          uaData &&
-          uaData.platform
-        ) {
-
-          return uaData.platform;
-        }
-
-
-        if (/Android/i.test(ua)) {
-          return "Android";
-        }
-
-        if (
-          /iPhone|iPad|iPod/i.test(ua)
-        ) {
-
-          return "iOS";
-        }
-
-        if (/Windows/i.test(ua)) {
-          return "Windows";
-        }
-
-        if (/Macintosh|Mac OS/i.test(ua)) {
-          return "macOS";
-        }
-
-        if (/Linux/i.test(ua)) {
-          return "Linux";
-        }
-
-        return "Web Runtime";
-      }
-
-
-      function detectArchitecture(
-        ua,
-        uaData
-      ) {
-
-        if (
-          uaData &&
-          uaData.architecture
-        ) {
-
-          return uaData.architecture
-            .toUpperCase();
-        }
-
-
-        if (
-          /arm64|aarch64|armv8/i.test(ua)
-        ) {
-
-          return "ARM64";
-        }
-
-
-        if (/arm/i.test(ua)) {
-          return "ARM";
-        }
-
-
-        if (
-          /x86_64|x64|win64|wow64/i.test(ua)
-        ) {
-
-          return "X64";
-        }
-
-
-        if (
-          /iPhone|iPad|Android/i.test(ua)
-        ) {
-
-          return "ARM64";
-        }
-
-
-        return "WEB-ARCH";
-      }
-
-
-      function detectOS(
-        ua,
-        platform
-      ) {
-
-        let match;
-
-
-        if (/Android/i.test(ua)) {
-
-          match =
-            ua.match(
-              /Android\s+([0-9.]+)/i
-            );
-
-          if (match) {
-            return "Android " + match[1];
-          }
-
-          return "Android";
-        }
-
-
-        if (/iPhone OS/i.test(ua)) {
-
-          match =
-            ua.match(
-              /iPhone OS ([0-9_]+)/i
-            );
-
-          if (match) {
-
-            return (
-              "iOS " +
-              match[1].replace(
-                /_/g,
-                "."
-              )
-            );
-          }
-
-          return "iOS";
-        }
-
-
-        if (/CPU OS/i.test(ua)) {
-
-          match =
-            ua.match(
-              /CPU OS ([0-9_]+)/i
-            );
-
-          if (match) {
-
-            return (
-              "iOS " +
-              match[1].replace(
-                /_/g,
-                "."
-              )
-            );
-          }
-        }
-
-
-        if (/Windows NT/i.test(ua)) {
-
-          match =
-            ua.match(
-              /Windows NT ([0-9.]+)/i
-            );
-
-          if (match) {
-
-            const windowsMap = {
-
-              "10.0":
-                "Windows 10/11",
-
-              "6.4":
-                "Windows 10",
-
-              "6.3":
-                "Windows 8.1",
-
-              "6.2":
-                "Windows 8",
-
-              "6.1":
-                "Windows 7"
-
-            };
-
-
-            return (
-              windowsMap[match[1]] ||
-              "Windows NT " +
-              match[1]
-            );
-          }
-
-          return "Windows";
-        }
-
-
-        if (/Mac OS X/i.test(ua)) {
-
-          match =
-            ua.match(
-              /Mac OS X ([0-9_]+)/i
-            );
-
-          if (match) {
-
-            return (
-              "macOS " +
-              match[1].replace(
-                /_/g,
-                "."
-              )
-            );
-          }
-
-          return "macOS";
-        }
-
-
-        return platform || "Web Runtime";
-      }
-
-
-      function detectBrowser(ua) {
-
-        if (/SamsungBrowser/i.test(ua)) {
-          return "Samsung Internet";
-        }
-
-        if (/Edg\//i.test(ua)) {
-          return "Microsoft Edge";
-        }
-
-        if (/OPR\//i.test(ua)) {
-          return "Opera";
-        }
-
-        if (/Chrome\//i.test(ua)) {
-          return "Google Chrome";
-        }
-
-        if (/Firefox\//i.test(ua)) {
-          return "Mozilla Firefox";
-        }
-
-        if (
-          /Safari\//i.test(ua) &&
-          !/Chrome/i.test(ua)
-        ) {
-
-          return "Safari";
-        }
-
-        if (/wv/i.test(ua)) {
-          return "Android WebView";
-        }
-
-        return "Web Browser";
-      }
-
-
-      function getNetworkInfo() {
-
-        const connection =
-          navigator.connection ||
-          navigator.mozConnection ||
-          navigator.webkitConnection ||
-          null;
-
-
-        let type = "";
-        let quality = "";
-        let downlink = "";
-        let rtt = "";
-
-
-        if (connection) {
-
-          if (
-            connection.type &&
-            connection.type !== "unknown"
-          ) {
-
-            type =
-              connection.type.toUpperCase();
-          }
-
-
-          if (
-            connection.effectiveType
-          ) {
-
-            quality =
-              connection.effectiveType
-                .toUpperCase();
-          }
-
-
-          if (
-            typeof connection.downlink ===
-            "number"
-          ) {
-
-            downlink =
-              `${connection.downlink} Mbps`;
-          }
-
-
-          if (
-            typeof connection.rtt ===
-            "number"
-          ) {
-
-            rtt =
-              `${connection.rtt} ms`;
-          }
-        }
-
-
-        /*
-          Browser tidak menyediakan tipe
-          jaringan tertentu.
-        */
-
-        if (!type) {
-
-          if (/Android/i.test(navigator.userAgent)) {
-
-            type =
-              navigator.onLine
-                ? "MOBILE/WEB"
-                : "OFFLINE";
-
-          } else {
-
-            type =
-              navigator.onLine
-                ? "INTERNET"
-                : "OFFLINE";
-          }
-        }
-
-
-        if (!quality) {
-
-          quality =
-            navigator.onLine
-              ? "ACTIVE"
-              : "DISCONNECTED";
-        }
-
-
-        let result =
-          `${type} / ${quality}`;
-
-
-        if (downlink) {
-
-          result +=
-            ` / ${downlink}`;
-        }
-
-
-        if (rtt) {
-
-          result +=
-            ` / RTT ${rtt}`;
-        }
-
-
-        return result;
-      }
-
-
-      /* =====================================================
-         RUN TERMINAL
-         ===================================================== */
-
-      async function runTerminal() {
-
-        termuxContent.innerHTML = "";
-
-        termuxContent.appendChild(
-          termuxInputLine
-        );
-
-        termuxInputLine.style.display =
-          "block";
-
-
-        termuxInputText.textContent =
-          "initializing device...";
-
-
-        /* =================================================
-           INITIAL PERANGKAT
-        ================================================= */
-
-        const ua =
-          navigator.userAgent || "";
-
-        const uaData =
-          await getUAData();
-
-
-        const model =
-          detectModel(
-            ua,
-            uaData
-          );
-
-
-        const brand =
-          detectBrand(
-            model,
-            ua
-          );
-
-
-        const platform =
-          detectPlatform(
-            ua,
-            uaData
-          );
-
-
-        const architecture =
-          detectArchitecture(
-            ua,
-            uaData
-          );
-
-
-        const os =
-          detectOS(
-            ua,
-            platform
-          );
-
-
-        const browser =
-          detectBrowser(
-            ua
-          );
-
-
-        const cpu =
-          navigator.hardwareConcurrency
-            ? navigator.hardwareConcurrency +
-              " CORES"
-            : "MULTI-CORE";
-
-
-        const memory =
-          navigator.deviceMemory
-            ? navigator.deviceMemory +
-              " GB"
-            : "AVAILABLE MEMORY";
-
-
-        const display =
-          `${window.screen.width}x${window.screen.height}`;
-
-
-        const dpr =
-          window.devicePixelRatio || 1;
-
-
-        const deviceName =
-          model;
-
-
-        const deviceBlock =
-          document.createElement("div");
-
-
-        deviceBlock.id =
-          "arinex-device-runtime";
-
-
-        deviceBlock.style.whiteSpace =
-          "pre";
-
-
-        deviceBlock.style.fontFamily =
-          "inherit";
-
-
-        deviceBlock.style.lineHeight =
-          "1.55";
-
-
-        termuxContent.insertBefore(
-          deviceBlock,
-          termuxInputLine
-        );
-
-
-        const addDeviceLine =
-          (
-            text,
-            green = false
-          ) => {
-
-            const line =
-              document.createElement("div");
-
-            line.textContent =
-              text;
-
-            line.style.whiteSpace =
-              "pre";
-
-
-            if (green) {
-
-              line.style.color =
-                "#00a651";
-
-            }
-
-
-            deviceBlock.appendChild(
-              line
-            );
-
-
-            termuxContent.scrollTop =
-              termuxContent.scrollHeight;
-          };
-
-
-        /* HEADER HIJAU */
-
-        addDeviceLine(
-          "[ INITIAL PERANGKAT ]",
-          true
-        );
-
-
-        await sleep(100);
-
-
-        addDeviceLine(
-          "[*] Initializing device environment...",
-          true
-        );
-
-
-        await sleep(200);
-
-
-        /* DATA PERANGKAT */
-
-        addDeviceLine(
-          "DEVICE_NAME      = " +
-          deviceName
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "DEVICE_BRAND     = " +
-          brand
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "DEVICE_MODEL     = " +
-          model
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "PLATFORM         = " +
-          platform
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "OS_VERSION       = " +
-          os
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "ARCHITECTURE     = " +
-          architecture
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "PROCESSOR        = " +
-          cpu
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "MEMORY           = " +
-          memory
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "DISPLAY          = " +
-          display +
-          " @ " +
-          dpr +
-          "x"
-        );
-
-
-        await sleep(70);
-
-
-        addDeviceLine(
-          "BROWSER          = " +
-          browser
-        );
-
-
-        await sleep(70);
-
-
-        /* =================================================
-           NETWORK REALTIME
-        ================================================= */
-
-        const networkLine =
-          document.createElement("div");
-
-
-        networkLine.id =
-          "arinex-network-runtime";
-
-
-        networkLine.style.whiteSpace =
-          "pre";
-
-
-        deviceBlock.appendChild(
-          networkLine
-        );
-
-
-        const updateNetwork =
-          () => {
-
-            const network =
-              getNetworkInfo();
-
-
-            networkLine.textContent =
-              "NETWORK          = " +
-              network;
-
-
-            networkLine.style.color =
-              navigator.onLine
-                ? "#00a651"
-                : "#ed1c24";
-
-
-            termuxContent.scrollTop =
-              termuxContent.scrollHeight;
-          };
-
-
-        updateNetwork();
-
-
-        /* EVENT ONLINE / OFFLINE */
-
-        window.addEventListener(
-          "online",
-          updateNetwork
-        );
-
-
-        window.addEventListener(
-          "offline",
-          updateNetwork
-        );
-
-
-        /* NETWORK INFORMATION API */
-
-        const connection =
-          navigator.connection ||
-          navigator.mozConnection ||
-          navigator.webkitConnection ||
-          null;
-
-
-        if (connection) {
-
-          if (
-            typeof connection.addEventListener ===
-            "function"
-          ) {
-
-            connection.addEventListener(
-              "change",
-              updateNetwork
-            );
-
-          } else {
-
-            connection.onchange =
-              updateNetwork;
-
-          }
-        }
-
-
-        /*
-          Refresh setiap 1 detik selama boot.
-        */
-
-        const networkRefresh =
-          setInterval(
-            updateNetwork,
-            1000
-          );
-
-
-        await sleep(150);
-
-
-        addDeviceLine(
-          "[OK] Device initialized.",
-          true
-        );
-
-
-        await sleep(500);
-
-
-        /* =================================================
-           TERMINAL SEBELUMNYA
-           ================================================= */
-
-        addLine(
-          "Sync",
-          "termux-title"
-        );
-
-
-        addLine(
-          "----------------------------------------"
-        );
-
-
-        addLine(
-          "[INFO] Browser runtime initialized."
-        );
-
-
-        addLine(
-          "[INFO] Starting application boot sequence..."
-        );
-
-
-        for (
-          const step of terminalSteps
-        ) {
-
-          await runStep(step);
-        }
-
-
-        addLine("");
-
-
-        addLine(
-          "[OK] All application modules initialized."
-        );
-
-
-        addLine(
-          "[OK] Poligon Mobile web is ready."
-        );
-
-
-        termuxInputText.textContent =
-          "authentikasi device...";
-
-
-        clearInterval(
-          networkRefresh
-        );
-
-
-        await sleep(500);
-      }
-
-
-      /* =====================================================
-         BOOT
-         ===================================================== */
-
-      async function boot() {
-
-        await sleep(2000);
-
-
-        loadingScreen.style.display =
-          "none";
-
-
-        termuxOverlay.style.display =
-          "flex";
-
-
-        await runTerminal();
-
-
-        await sleep(350);
-
-
-        termuxOverlay.style.display =
-          "none";
-
-
-        app.style.display =
-          "flex";
-
-
-        const themeColor =
-          document.querySelector(
-            'meta[name="theme-color"]'
-          );
-
-
-        if (themeColor) {
-
-          themeColor.setAttribute(
-            "content",
-            "#ed1c24"
-          );
-        }
-
-
-        bootToast.classList.add(
-          "show"
-        );
-
-
-        await sleep(2000);
-
-
-        bootToast.classList.remove(
-          "show"
-        );
-      }
-
-
-      boot().catch(
-        error => {
-
-          console.error(
-            "Boot error:",
-            error
-          );
-
-
-          loadingScreen.style.display =
-            "none";
-
-
-          termuxOverlay.style.display =
-            "none";
-
-
-          app.style.display =
-            "flex";
-        }
-      );
-
-    });
-  </script>
-
-
-  <!-- APP SCRIPT -->
-  <script
-    type="module"
-    src="js/app.js?v=5.0"
-  ></script>
-
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Pemandangan persawahan Desa Tamansari"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <div class="eyebrow eyebrow-light"><span></span> SELAMAT DATANG DI DESA TAMANSARI</div>
+        <h1>Harmoni alam,<br><em>kekuatan masyarakat.</em></h1>
+        <p class="hero-copy">Mengenal lebih dekat wilayah, pemerintahan, potensi, budaya, dan kehidupan masyarakat Desa Tamansari.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#profil">Jelajahi Desa <span>↓</span></a>
+          <a class="button button-ghost" href="#wilayah">Lihat Wilayah <span>↗</span></a>
+        </div>
+        <div class="hero-location"><span class="pin-icon">⌖</span> Tamansari, Cibugel, Kabupaten Sumedang, Jawa Barat</div>
+      </div>
+      <div class="hero-caption">Dokumentasi persawahan Tamansari · Foto arsip Sumedang Tandang</div>
+    </section>
+
+    <section class="quick-stats" aria-label="Ringkasan profil desa">
+      <div class="container stats-grid">
+        <article class="stat-card"><span class="stat-icon">♙</span><div><strong>3.586</strong><span>Penduduk</span><small>Dashboard Desa Cantik Pemkab</small></div></article>
+        <article class="stat-card"><span class="stat-icon">⌂</span><div><strong>1.080 <i>ha</i></strong><span>Luas wilayah</span><small>Profil Kampung KB</small></div></article>
+        <article class="stat-card"><span class="stat-icon">▦</span><div><strong>4 <i>RW</i></strong><span>Rukun Warga</span><small>BPS · data 2022</small></div></article>
+        <article class="stat-card"><span class="stat-icon">⌘</span><div><strong>20 <i>RT</i></strong><span>Rukun Tetangga</span><small>BPS · data 2022</small></div></article>
+      </div>
+    </section>
+
+    <section class="section section-intro" id="profil">
+      <div class="container intro-grid">
+        <div class="section-kicker">
+          <span class="eyebrow">TENTANG DESA</span>
+          <h2>Desa yang tumbuh bersama alam dan warganya.</h2>
+          <p>Desa Tamansari merupakan bagian dari Kecamatan Cibugel, Kabupaten Sumedang. Wilayahnya berada di kawasan perbukitan dan dikenal dengan lingkungan pertanian serta permukiman yang mengikuti jalur Darmaraja–Cibugel.</p>
+          <a class="text-link" href="#wilayah">Kenali wilayah Tamansari <span>→</span></a>
+        </div>
+        <div class="intro-photo-wrap">
+          <img class="intro-photo" src="https://sumedangtandang.com/upload/foto/sudut_tamansari.jpg" alt="Suasana jalan dan permukiman Desa Tamansari" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')">
+          <div class="photo-note"><span class="note-mark">✳</span><div><strong>Bagian dari Cibugel</strong><small>Wilayah utara kecamatan, sekitar 3 km dari pusat Kecamatan Cibugel.</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section history-section">
+      <div class="container history-grid">
+        <div class="history-image-wrap">
+          <img src="https://sumedangtandang.com/upload/foto/kantor_desa_tamansari.jpg" alt="Kantor Desa Tamansari" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')">
+          <span class="image-label">Kantor Desa Tamansari · Foto arsip</span>
+        </div>
+        <div class="history-copy">
+          <span class="eyebrow">SEJARAH SINGKAT</span>
+          <h2>Berawal dari pemekaran Desa Sukaraja.</h2>
+          <p>Menurut catatan profil desa, Tamansari sebelumnya merupakan bagian dari wilayah Desa Sukaraja. Pada tahun 1983, wilayah tersebut dimekarkan menjadi desa tersendiri. Pemerintahan sementara dipimpin Ente Supratman pada 1983–1985, kemudian pemilihan kepala desa pertama berlangsung pada 1985.</p>
+          <div class="timeline">
+            <div class="timeline-item"><span>1983</span><p>Desa Tamansari terbentuk melalui pemekaran dari Desa Sukaraja.</p></div>
+            <div class="timeline-item"><span>1985</span><p>Pemilihan kepala desa pertama; Ente Supratman terpilih sebagai kepala desa pertama.</p></div>
+          </div>
+          <p class="source-note">Catatan sejarah berdasarkan direktori Sumedang Tandang; perlu pencocokan dengan arsip resmi desa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section government-section" id="pemerintahan">
+      <div class="container">
+        <div class="section-heading centered">
+          <span class="eyebrow">TATA KELOLA DESA</span>
+          <h2>Pemerintahan Desa</h2>
+          <p>Informasi susunan organisasi disiapkan agar masyarakat mengetahui unsur pemerintahan dan jalur pelayanan desa.</p>
+        </div>
+        <div class="official-notice"><span class="notice-icon">i</span><div><strong>Nama pejabat belum dipublikasikan dalam versi awal ini.</strong><p>Bagan di bawah adalah kerangka jabatan umum untuk rancangan website, bukan SOTK yang sudah disahkan. Posisi dan nama harus disesuaikan dengan Perdes SOTK, SK pengangkatan, serta masa jabatan terbaru Pemerintah Desa Tamansari.</p></div></div>
+        <div class="org-chart">
+          <div class="org-top"><article class="org-card org-chief"><span class="org-symbol">♙</span><small>PIMPINAN DESA</small><strong>Kepala Desa</strong><em>Nama pejabat · menunggu konfirmasi</em></article></div>
+          <div class="org-stem"></div>
+          <div class="org-second"><article class="org-card"><small>SEKRETARIAT</small><strong>Sekretaris Desa</strong><em>Nama pejabat · menunggu konfirmasi</em></article></div>
+          <div class="org-stem short"></div>
+          <div class="org-units">
+            <article class="org-card"><small>URUSAN</small><strong>Kaur Tata Usaha & Umum</strong><em>Nama pejabat belum diisi</em></article>
+            <article class="org-card"><small>URUSAN</small><strong>Kaur Keuangan</strong><em>Nama pejabat belum diisi</em></article>
+            <article class="org-card"><small>URUSAN</small><strong>Kaur Perencanaan</strong><em>Nama pejabat belum diisi</em></article>
+            <article class="org-card"><small>SEKSI</small><strong>Kasi Pemerintahan</strong><em>Nama pejabat belum diisi</em></article>
+            <article class="org-card"><small>SEKSI</small><strong>Kasi Kesejahteraan</strong><em>Nama pejabat belum diisi</em></article>
+            <article class="org-card"><small>SEKSI</small><strong>Kasi Pelayanan</strong><em>Nama pejabat belum diisi</em></article>
+          </div>
+          <div class="dusun-row">
+            <div class="dusun-label">KEPALA DUSUN <span>Data dusun tercatat pada profil Kampung KB tahun 2019</span></div>
+            <div class="dusun-chips"><span>Margaluyu</span><span>Antara I</span><span>Antara II</span><span>Mekarsari</span></div>
+          </div>
+          <div class="bpd-note"><strong>Badan Permusyawaratan Desa (BPD)</strong><span>Unsur perwakilan masyarakat yang menjalankan fungsi sesuai ketentuan perundang-undangan dan bukan bagian dari garis komando perangkat desa.</span><em>Nama anggota dan susunan BPD menunggu data resmi.</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section region-section" id="wilayah">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><span class="eyebrow">MENGENAL LINGKUNGAN</span><h2>Wilayah dan administrasi.</h2></div>
+          <p>Penjelasan batas administrasi mengacu pada Peraturan Bupati Sumedang Nomor 268 Tahun 2022 tentang Batas Desa Tamansari.</p>
+        </div>
+        <div class="region-grid">
+          <div class="map-card">
+            <div class="map-topline"><span>LOKASI DESA</span><span class="map-dot"></span></div>
+            <iframe title="Peta lokasi Desa Tamansari Kecamatan Cibugel" src="https://www.google.com/maps?q=Desa%20Tamansari%2C%20Cibugel%2C%20Sumedang&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a class="map-open" href="https://www.google.com/maps/search/?api=1&query=Desa+Tamansari+Cibugel+Sumedang" target="_blank" rel="noopener">Buka peta lebih besar <span>↗</span></a>
+          </div>
+          <div class="border-panel">
+            <span class="eyebrow">BATAS ADMINISTRASI</span>
+            <h3>Berbatasan dengan enam wilayah desa.</h3>
+            <div class="border-list">
+              <div><span class="direction">UTARA</span><p>Desa Cipeuteuy dan Desa Darmajaya<br><small>Kecamatan Darmaraja</small></p></div>
+              <div><span class="direction">TIMUR</span><p>Desa Ranggon<br><small>Kecamatan Darmaraja</small></p></div>
+              <div><span class="direction">SELATAN</span><p>Desa Sukapura, Desa Sukaraja, dan Desa Cibugel<br><small>Kecamatan Wado dan Cibugel</small></p></div>
+              <div><span class="direction">BARAT</span><p>Desa Jayamekar<br><small>Kecamatan Cibugel</small></p></div>
+            </div>
+            <p class="source-note">Peta Google hanya untuk orientasi lokasi, bukan peta batas hukum atau dasar pengukuran bidang tanah.</p>
+          </div>
+        </div>
+        <div class="administrative-facts">
+          <div><strong>7 desa</strong><span>Jumlah desa di Kecamatan Cibugel</span></div>
+          <div><strong>1983</strong><span>Tahun pemekaran Desa Tamansari</span></div>
+          <div><strong>4 dusun</strong><span>Menurut profil Kampung KB tahun 2019</span></div>
+          <div><strong>4 RW · 20 RT</strong><span>Statistik BPS tahun 2022</span></div>
+        </div>
+        <div class="facility-strip">
+          <div><span class="eyebrow">SARANA LINGKUNGAN</span><h3>Fasilitas yang perlu dipetakan.</h3><p>Peta desa arsip menandai fasilitas seperti balai desa, balai dusun, sekolah, PAUD, masjid/musala, dan posyandu. Daftar nama, alamat, kondisi, serta status operasionalnya perlu diperbarui bersama pemerintah desa.</p></div>
+          <div class="facility-tags"><span>Balai Desa</span><span>Balai Dusun</span><span>Sekolah</span><span>PAUD</span><span>Masjid / Musala</span><span>Posyandu</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section potential-section" id="potensi">
+      <div class="container">
+        <div class="section-heading centered">
+          <span class="eyebrow">SUMBER DAYA DESA</span>
+          <h2>Potensi alam dan ekonomi lokal.</h2>
+          <p>Hamparan pertanian, kebun, dan kawasan perbukitan menjadi bagian dari identitas wilayah Tamansari.</p>
+        </div>
+        <div class="potential-grid">
+          <article class="potential-card potential-feature">
+            <img src="https://sumedangtandang.com/upload/foto/pesawahan_tamansari.jpg" alt="Persawahan hijau di Desa Tamansari" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')">
+            <div class="potential-overlay"><span>01 / PERTANIAN</span><h3>Sawah dan tanaman pangan.</h3><p>Padi menjadi komoditas utama yang tercatat dalam profil lokal. Jagung, ubi kayu, melinjo, kacang merah, dan kacang tanah juga disebut sebagai hasil pertanian.</p></div>
+          </article>
+          <article class="potential-card">
+            <div class="potential-symbol">♧</div><span>02 / PERKEBUNAN</span><h3>Kebun dan buah lokal.</h3><p>Profil wilayah mencatat komoditas buah seperti pisang, rambutan, alpukat, durian, dan jeruk siam.</p><small>Daftar komoditas bersumber dari profil lokal lama; perlu pemutakhiran dengan kelompok tani.</small>
+          </article>
+          <article class="potential-card">
+            <div class="potential-symbol">♞</div><span>03 / PETERNAKAN</span><h3>Usaha ternak warga.</h3><p>Dashboard Desa Cantik menampilkan aktivitas peternakan kambing/domba dan sapi pada data sosial-ekonomi desa.</p><small>Jumlah ternak pada dashboard tidak ditampilkan sebagai angka terkini karena tanggal pemutakhirannya tidak jelas.</small>
+          </article>
+          <article class="potential-card potential-wide">
+            <div class="wide-mark">↗</div><div><span>04 / EKONOMI MASYARAKAT</span><h3>Pertanian, perdagangan, jasa, dan usaha rumah tangga.</h3><p>Basis ekonomi desa dapat dikembangkan melalui penguatan hasil pertanian, pengolahan pascapanen, pemasaran produk lokal, peternakan, serta usaha mikro masyarakat. Data nama kelompok tani, UMKM, dan unit usaha desa perlu dilengkapi oleh pemerintah desa.</p></div>
+          </article>
+        </div>
+        <div class="potential-footnote">Catatan: rincian jenis komoditas merupakan catatan historis profil desa. Ketersediaan, volume produksi, dan kelompok produsen aktif perlu diverifikasi sebelum dipublikasikan sebagai data terkini.</div>
+      </div>
+    </section>
+
+    <section class="section community-section" id="warga">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><span class="eyebrow">KEHIDUPAN MASYARAKAT</span><h2>Kegiatan warga dan program sosial.</h2></div>
+          <p>Program pemberdayaan keluarga dan kegiatan sosial menjadi ruang kolaborasi warga, kader, dan pemerintah desa.</p>
+        </div>
+        <div class="community-feature">
+          <div class="community-feature-text"><span class="eyebrow eyebrow-light">PROGRAM KEMASYARAKATAN</span><h3>Kampung KB Rahayu</h3><p>Rahayu merupakan singkatan dari Ramah, Amanah, Harmonis, Sauyunan. Program ini tercatat dicanangkan pada 21 Juni 2017 dan berstatus berkelanjutan pada halaman Kemendukbangga/BKKBN.</p><a class="button button-light" href="https://kampungkb.kemendukbangga.go.id/kampung/19566/kampung-kb-rahayu" target="_blank" rel="noopener">Lihat profil program <span>↗</span></a></div>
+          <div class="program-list">
+            <div><strong>BKB</strong><span>Bina Keluarga Balita</span></div>
+            <div><strong>BKL</strong><span>Bina Keluarga Lansia</span></div>
+            <div><strong>BKR</strong><span>Bina Keluarga Remaja</span></div>
+            <div><strong>PIK-R</strong><span>Pusat Informasi dan Konseling Remaja</span></div>
+            <div><strong>UPPKA</strong><span>Usaha Peningkatan Pendapatan Keluarga Akseptor</span></div>
+            <div><strong>DASHAT</strong><span>Dapur Sehat Atasi Stunting</span></div>
+            <div><strong>Rumah Dataku</strong><span>Data kependudukan Kampung KB</span></div>
+          </div>
+        </div>
+        <div class="activity-head"><div><span class="eyebrow">ARSIP KEGIATAN</span><h3>Jejak kegiatan yang pernah diberitakan.</h3></div><span class="archive-pill">Arsip lama · bukan jadwal aktif</span></div>
+        <div class="activity-grid">
+          <article class="activity-card"><span class="activity-date">2019 · HARI KEMERDEKAAN</span><h4>Karnaval dan pawai warga Cibugel</h4><p>Arsip situs desa memuat antusiasme warga mengikuti karnaval untuk memeriahkan HUT Kemerdekaan RI ke-74.</p></article>
+          <article class="activity-card"><span class="activity-date">2019 · SENI & BUDAYA</span><h4>Kegiatan gamelan</h4><p>Arsip berita mencatat kegiatan gamelan yang dilakukan organisasi masyarakat di lingkungan Desa Tamansari.</p></article>
+          <article class="activity-card"><span class="activity-date">ARSIP PEMERINTAHAN DESA</span><h4>Penyemprotan disinfektan</h4><p>Publikasi lama mencatat kegiatan penyemprotan disinfektan ke masjid dan musala di wilayah desa.</p></article>
+        </div>
+        <p class="source-note community-source">Untuk kalender gotong royong, posyandu, PKK, olahraga, pengajian, rapat warga, dan agenda desa terbaru, pengelola website perlu mengisi jadwal resmi secara berkala.</p>
+      </div>
+    </section>
+
+    <section class="section public-service-section" id="layanan">
+      <div class="container service-grid">
+        <div><span class="eyebrow">LAYANAN MASYARAKAT</span><h2>Informasi pelayanan desa.</h2><p>Website ini menjadi pintu awal untuk mengenali jenis layanan administrasi dan perizinan. Untuk persyaratan, biaya, waktu penyelesaian, serta formulir terbaru, warga perlu menghubungi Sekretariat Desa.</p><a class="button button-primary" href="mailto:sekretariatdesa.tamansari@gmail.com?subject=Informasi%20Pelayanan%20Desa">Tanyakan layanan <span>↗</span></a></div>
+        <div class="service-cards">
+          <article><span>01</span><div><strong>Administrasi kependudukan</strong><small>Pengantar dan keterangan administrasi sesuai kewenangan desa.</small></div><b>→</b></article>
+          <article><span>02</span><div><strong>Surat keterangan</strong><small>Informasi pengajuan surat keterangan dan pengantar.</small></div><b>→</b></article>
+          <article><span>03</span><div><strong>Informasi pembangunan</strong><small>Publikasi program, kegiatan, dan informasi pembangunan desa.</small></div><b>→</b></article>
+          <article><span>04</span><div><strong>Pengaduan dan aspirasi</strong><small>Saluran komunikasi masyarakat kepada pemerintah desa.</small></div><b>→</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="galeri">
+      <div class="container">
+        <div class="section-heading split-heading"><div><span class="eyebrow">GALERI DESA</span><h2>Potret Tamansari.</h2></div><p>Dokumentasi foto yang ditemukan pada direktori wilayah Sumedang Tandang. Foto dapat diganti dengan dokumentasi resmi terbaru milik desa.</p></div>
+        <div class="gallery-grid">
+          <figure class="gallery-main"><img src="https://sumedangtandang.com/upload/foto/pesawahan_tamansari.jpg" alt="Persawahan Desa Tamansari" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')"><figcaption>Persawahan Tamansari</figcaption></figure>
+          <figure><img src="https://sumedangtandang.com/upload/foto/kantor_desa_tamansari.jpg" alt="Kantor Desa Tamansari" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')"><figcaption>Kantor Desa</figcaption></figure>
+          <figure><img src="https://sumedangtandang.com/upload/foto/sudut_tamansari.jpg" alt="Sudut permukiman Desa Tamansari" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')"><figcaption>Lingkungan permukiman</figcaption></figure>
+        </div>
+        <p class="image-credit">Foto dokumentasi: <a href="https://sumedangtandang.com/direktori/detail/desa-tamansari.htm" target="_blank" rel="noopener">Sumedang Tandang – Direktori Desa Tamansari</a>.</p>
+      </div>
+    </section>
+
+    <section class="section sources-section" id="sumber-data">
+      <div class="container">
+        <div class="section-heading split-heading"><div><span class="eyebrow">KETERBUKAAN INFORMASI</span><h2>Sumber data dan dokumen rujukan.</h2></div><p>Gunakan sumber berikut untuk memeriksa dasar informasi pada portal. Perbedaan tahun data ditampilkan agar statistik lama tidak disalahartikan sebagai kondisi terkini.</p></div>
+        <div class="source-links">
+          <a href="https://jdih.sumedangkab.go.id/file/0PB3211268.pdf" target="_blank" rel="noopener"><span>01</span><div><strong>Perbup Sumedang Nomor 268 Tahun 2022</strong><small>Dokumen batas administrasi Desa Tamansari</small></div><b>↗</b></a>
+          <a href="https://sumedangkab.bps.go.id/id/statistics-table/1/MzU3IzE%3D/number-of-neighborhood-units--rw--and-neighborhood-units--rt--according-to-village-subdistrict-in-cibugel-district--2022.html" target="_blank" rel="noopener"><span>02</span><div><strong>BPS Kabupaten Sumedang</strong><small>Data jumlah RW dan RT Kecamatan Cibugel tahun 2022</small></div><b>↗</b></a>
+          <a href="https://e-officedesa.sumedangkab.go.id/dashboard_simpatik/desa/443" target="_blank" rel="noopener"><span>03</span><div><strong>Dashboard Desa Cantik – Tamansari</strong><small>Ringkasan kependudukan dan sosial-ekonomi desa</small></div><b>↗</b></a>
+          <a href="https://kampungkb.kemendukbangga.go.id/kampung/19566/kampung-kb-rahayu" target="_blank" rel="noopener"><span>04</span><div><strong>Kampung KB Rahayu</strong><small>Profil program keluarga dan kelembagaan sosial</small></div><b>↗</b></a>
+          <a href="https://www.sumedangkab.go.id/skpd" target="_blank" rel="noopener"><span>05</span><div><strong>Direktori SKPD Pemkab Sumedang</strong><small>Alamat dan email Sekretariat Desa Tamansari</small></div><b>↗</b></a>
+          <a href="https://sumedangtandang.com/direktori/detail/desa-tamansari.htm" target="_blank" rel="noopener"><span>06</span><div><strong>Direktori Desa Tamansari – Sumedang Tandang</strong><small>Catatan sejarah, dokumentasi, dan potensi wilayah</small></div><b>↗</b></a>
+        </div>
+        <p class="source-note">Pembaruan data terakhir pada rancangan ini: 4 Desember 2026. Setiap data tetap perlu dicocokkan dengan dokumen administrasi desa yang berlaku.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="kontak">
+      <div class="container contact-inner">
+        <div><span class="eyebrow eyebrow-light">HUBUNGI PEMERINTAH DESA</span><h2>Ada informasi yang perlu diperbarui?</h2><p>Hubungi Sekretariat Desa Tamansari untuk konfirmasi data, layanan administrasi, publikasi kegiatan, dan informasi resmi desa.</p></div>
+        <div class="contact-card"><span class="contact-icon">✉</span><small>EMAIL SEKRETARIAT</small><a href="mailto:sekretariatdesa.tamansari@gmail.com">sekretariatdesa.tamansari@gmail.com</a><div class="contact-divider"></div><small>ALAMAT KANTOR DESA</small><strong>Jl. Darmaraja – Cibugel Km 06<br>Desa Tamansari, Kecamatan Cibugel<br>Kabupaten Sumedang, Jawa Barat</strong><a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&query=Desa+Tamansari+Cibugel+Sumedang" target="_blank" rel="noopener">Petunjuk lokasi <span>↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand brand-footer" href="#top"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M5 36h38M8 33 24 8l16 25M14 33l10-15 10 15M18 33v-8h12v8M22 33v-5h4v5"/><path d="M6 40c6-3 12-3 18 0 6-3 12-3 18 0"/></svg></span><span class="brand-text"><strong>DESA TAMANSARI</strong><small>Kecamatan Cibugel · Sumedang</small></span></a>
+      <div class="footer-links"><a href="#profil">Profil Desa</a><a href="#pemerintahan">Pemerintahan</a><a href="#potensi">Potensi</a><a href="#layanan">Layanan</a><a href="#sumber-data">Sumber Data</a></div>
+      <a class="back-top" href="#top">Kembali ke atas ↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Portal Informasi Desa Tamansari.</span><span>Versi awal · Informasi perlu validasi Pemerintah Desa.</span></div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
