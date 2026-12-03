@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -111,13 +110,13 @@
 
     <section class="stats" aria-label="Ringkasan portofolio">
       <div class="stat"><span class="stat-icon"><span class="material-symbols-rounded">workspace_premium</span></span><div><strong id="certificateCount">0</strong><span>Dokumentasi sertifikat</span></div></div>
-      <div class="stat"><span class="stat-icon"><span class="material-symbols-rounded">photo_library</span></span><div><strong id="documentationCount">0</strong><span>Foto / video dokumentasi</span></div></div>
+      <div class="stat"><span class="stat-icon"><span class="material-symbols-rounded">photo_library</span></span><div><strong id="documentationCount">0</strong><span>Dokumen & media tersimpan</span></div></div>
       <div class="stat"><span class="stat-icon"><span class="material-symbols-rounded">folder_open</span></span><div><strong>2</strong><span>Pengalaman & aktivitas utama</span></div></div>
     </section>
 
     <section class="section" id="sertifikat">
       <div class="section-head">
-        <div><p class="section-kicker">Dokumen pendukung</p><h2>Dokumentasi Sertifikat</h2><p class="section-note">Foto atau scan sertifikat dapat ditampilkan di bagian ini.</p></div>
+        <div><p class="section-kicker">Dokumen pendukung</p><h2>Sertifikat & Dokumen Pendukung</h2><p class="section-note">Dokumentasi surat parklaring dan sertifikat PKL sebagai pendukung riwayat pendidikan serta pengalaman kerja.</p></div>
       </div>
       <div class="filterbar" role="group" aria-label="Filter dokumentasi">
         <button class="filter-btn active" type="button" data-filter="all">Semua</button>
@@ -128,8 +127,8 @@
       <div class="media-grid" id="mediaGrid" aria-live="polite"></div>
       <div class="empty-state" id="emptyState" hidden>
         <span class="material-symbols-rounded">add_photo_alternate</span>
-        <strong>Dokumentasi belum ditambahkan</strong>
-        <p>Letakkan foto atau video di folder <b>rina_karina/assets/</b>, lalu daftarkan nama file dan keterangan pada bagian <b>MEDIA_ITEMS</b> di dalam kode certivi.html. Contoh nama file tersedia pada file ASSET_GUIDE.txt.</p>
+        <strong>Dokumentasi belum dapat dimuat</strong>
+        <p>Periksa apakah tiga file sertifikat sudah berada di folder <b>rina_karina/assets/</b> dengan ejaan nama yang sama persis seperti yang tercantum di halaman ini.</p>
       </div>
     </section>
 
@@ -175,13 +174,33 @@
       DAFTAR ASET:
       Semua foto/video harus disimpan di folder rina_karina/assets/.
       Karena halaman ini berada di folder rina_karina/, gunakan path relatif "assets/nama-file".
-      Contoh penambahan ada di ASSET_GUIDE.txt.
+      Daftar file yang digunakan: sertifikat-parklaring-alfa.jpg, sertifikat-parklaring-nabati.jpg, sertifikat-pkl.jpg.
     */
     const MEDIA_ITEMS = [
-      // Contoh:
-      { category: "sertifikat", type: "image", title: "Nama Sertifikat", detail: "NAETALAB • 2021", description: "Sertifikat PKL.", src: "assets/sertifikat-pkl.jpg" },
-      // { category: "pencapaian", type: "image", title: "Dokumentasi Pencapaian", detail: "Kegiatan • 2026", description: "Keterangan kegiatan atau penghargaan.", src: "assets/pencapaian-01.png" },
-      // { category: "dokumentasi", type: "video", title: "Video Kegiatan", detail: "Dokumentasi • 2026", description: "Video dokumentasi kegiatan.", src: "assets/kegiatan-01.mp4" }
+      {
+        category: "dokumentasi",
+        type: "image",
+        title: "Surat Keterangan Kerja (Parklaring) — Alfamart",
+        detail: "PT Sumber Alfaria Trijaya Tbk",
+        description: "Dokumen pendukung pengalaman kerja di bidang retail.",
+        src: "assets/sertifikat-parklaring-alfa.jpg"
+      },
+      {
+        category: "dokumentasi",
+        type: "image",
+        title: "Surat Keterangan Kerja (Parklaring) — Nabati",
+        detail: "PT Kaldu Sari Nabati Indonesia",
+        description: "Dokumen pendukung pengalaman kerja di bidang manufaktur.",
+        src: "assets/sertifikat-parklaring-nabati.jpg"
+      },
+      {
+        category: "sertifikat",
+        type: "image",
+        title: "Sertifikat Praktik Kerja Lapangan (PKL)",
+        detail: "Dokumentasi pendidikan dan praktik kerja",
+        description: "Sertifikat sebagai dokumentasi pelaksanaan praktik kerja lapangan.",
+        src: "assets/sertifikat-pkl.jpg"
+      }
     ];
 
     const grid = document.getElementById('mediaGrid');
