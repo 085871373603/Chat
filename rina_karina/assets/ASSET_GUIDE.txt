@@ -1,0 +1,22 @@
+PANDUAN ASET — RINA KARINA
+
+Simpan seluruh foto, scan sertifikat, gambar pencapaian, dan video dokumentasi di folder ini:
+rina_karina/assets/
+
+Halaman certivi.html menggunakan path relatif assets/nama-file.
+Contoh nama file yang dapat dipakai:
+- sertifikat-kursus.jpg
+- sertifikat-pelatihan-01.png
+- pencapaian-kasir.jpg
+- dokumentasi-ippnu.jpg
+- dokumentasi-pkl.mp4
+
+Untuk menampilkan file, edit array MEDIA_ITEMS di bagian akhir certivi.html.
+Contoh objek:
+{ category: "sertifikat", type: "image", title: "Nama Sertifikat", detail: "Penyelenggara • 2026", description: "Keterangan singkat.", src: "assets/sertifikat-kursus.jpg" },
+
+Kategori yang tersedia: sertifikat, pencapaian, dokumentasi.
+Tipe media yang tersedia: image (jpg/png/webp) dan video (mp4/webm).
+Pastikan ejaan dan huruf besar/kecil nama file sama persis dengan file di folder assets.
+
+Catatan: Belum ada file sertifikat/foto/video dokumentasi yang disediakan pada percakapan ini, sehingga galeri akan menampilkan petunjuk sampai aset asli ditambahkan.
